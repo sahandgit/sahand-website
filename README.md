@@ -1,0 +1,15 @@
+# Sahand Nikzat Portfolio
+
+Static portfolio website.
+
+## Local preview
+
+```bash
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`.
+
+## Deploy
+
+Upload `index.html`, `styles.css`, `script.js`, and `resume.pdf` to GitHub Pages or any static host.
