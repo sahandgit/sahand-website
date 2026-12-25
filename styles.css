@@ -795,6 +795,53 @@ button {
   line-height: 1.7;
 }
 
+/* ── Result table + figure inside a project card ── */
+.project-result { margin-bottom: 22px; }
+.result-scroll { overflow-x: auto; margin-bottom: 16px; }
+.result-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.result-table caption,
+.project-result figcaption {
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+.result-table caption { margin-bottom: 8px; }
+.project-result figcaption { margin-top: 10px; max-width: 760px; }
+.result-table th,
+.result-table td {
+  text-align: left;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--c-border);
+  font-weight: 400;
+}
+.result-table thead th { color: var(--c-muted); }
+.result-table td { font-family: var(--f-mono); white-space: nowrap; }
+.result-best th, .result-best td { color: var(--c-success); font-weight: 500; }
+.project-result img {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: var(--r-sm);
+  padding: 12px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PUBLICATIONS
+──────────────────────────────────────────────────────────────── */
+.pub-list { max-width: 860px; margin-inline: auto; }
+.pub-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--c-border);
+}
+.pub-item:last-child { border-bottom: none; }
+.pub-year { font-family: var(--f-mono); font-size: 0.85rem; line-height: 1.8; color: var(--c-primary); }
+.pub-title { font-weight: 500; }
+.pub-title:hover { color: var(--c-primary); }
+.pub-meta { font-size: 0.9rem; color: var(--c-muted); margin-top: 4px; }
+
 /* ─────────────────────────────────────────────────────────────
    ROADMAP
 ──────────────────────────────────────────────────────────────── */
@@ -980,7 +1027,7 @@ button {
    RESUME
 ──────────────────────────────────────────────────────────────── */
 .resume-section {
-  background: var(--c-bg);
+  background: var(--c-surface);
   border-top: 1px solid var(--c-border);
   border-bottom: 1px solid var(--c-border);
 }

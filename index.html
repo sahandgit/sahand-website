@@ -27,6 +27,7 @@
     <div class="nav-links" id="nav-links">
       <a href="#focus" class="nav-link">Focus</a>
       <a href="#projects" class="nav-link">Projects</a>
+      <a href="#publications" class="nav-link">Publications</a>
       <a href="#skills" class="nav-link">Skills</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
@@ -51,7 +52,7 @@
         Computational Researcher in<br>
         <span class="gradient-text">Probabilistic ML, Scientific Computing,<br>and Quantitative Modeling</span>
       </h2>
-      <p class="hero-sub">I build Gaussian-process, Monte Carlo, and simulation-based ML pipelines for high-dimensional dynamical systems, uncertainty quantification, and reproducible model validation.</p>
+      <p class="hero-sub">I build Gaussian-process, Monte Carlo, and simulation-based ML pipelines for high-dimensional dynamical systems, uncertainty quantification, and reproducible model validation. Most recently: an exact closure result for quantum&ndash;classical dynamics and a trajectory method that follows from it.</p>
       <div class="hero-buttons">
         <a href="#projects" class="btn btn-primary">View Projects</a>
         <a href="resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
@@ -178,8 +179,183 @@
     <div class="section-header">
       <span class="eyebrow">Featured Work</span>
       <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Research-grade pipelines translated into reproducible, validated, industry-relevant workflows.</p>
+      <p class="section-sub">Methods, benchmarks and one carefully documented negative result, with code you can run.</p>
     </div>
+
+    <!-- PROJECT: HERMITE CLOSURE -->
+    <article class="project-card fade-in">
+      <div class="project-body">
+        <div class="project-meta-row">
+          <div class="badge-group">
+            <span class="badge badge-progress">Manuscript in revision</span>
+            <span class="badge badge-dim">Research</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Quantum Dynamics</span>
+            <span class="tag">Phase-Space Methods</span>
+            <span class="tag">Hermite Expansions</span>
+            <span class="tag">Monte Carlo</span>
+            <span class="tag">Variance Reduction</span>
+            <span class="tag">Computer Algebra</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <h3 class="project-title">Exact Gaussian&ndash;Hermite Closure of the Mapping QCLE</h3>
+        <p class="project-desc">A proof that the mapping quantum&ndash;classical Liouville equation (QCLE) closes exactly on a finite set of Hermite-coefficient equations, and a grid-free trajectory method built on that result. On two benchmark models, the corrected trajectories cut the mean error of the standard Poisson-bracket method (PBME) by a factor of about eight. Lead author, with Ali Nassimi and Rony Modak Parai.</p>
+        <figure class="project-result">
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Error comparison table">
+            <table class="result-table">
+              <caption>Mean (largest) absolute error against the QCLE reference, in units of 10<sup>&minus;3</sup></caption>
+              <thead>
+                <tr><th scope="col">Trajectory method</th><th scope="col">Dual avoided crossing</th><th scope="col">Conical intersection</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">PBME (baseline)</th><td>20.6 (104.7)</td><td>15.0 (32.3)</td></tr>
+                <tr><th scope="row">PF-PBME (closure-guided start and readout)</th><td>7.4 (41.1)</td><td>7.1 (16.6)</td></tr>
+                <tr class="result-best"><th scope="row">PF-CCT (with trajectory correction)</th><td>2.6 (14.8)</td><td>1.8 (9.9)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a href="assets/conical-intersection.png" target="_blank" rel="noopener noreferrer">
+            <img src="assets/conical-intersection.png" width="1510" height="770" loading="lazy"
+                 alt="Six panels for the conical-intersection model. Top row: the population of state 2 and the real and imaginary coherence over time for exact quantum, QCLE, PBME, PF-PBME and PF-CCT. Bottom row: errors against QCLE. PF-CCT stays closest to zero until about t = 440, while PBME errors reach about 0.03." />
+          </a>
+          <figcaption>Conical-intersection benchmark. The table covers t &le; 440 a.u. (dotted line) for this model. Beyond it, unstable motion at the barrier top makes the first-order correction fail. PF-CCT errors are averaged over the points where it could be assessed.</figcaption>
+        </figure>
+        <div class="relevance-bar">
+          <span class="relevance-label">Industrial relevance:</span>
+          <span class="relevance-text">Structure-preserving model reduction, bias correction for Monte Carlo estimators, error bounds without a reference solution, auditable numerical pipelines.</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/sahandgit/mqcle-hermite-closure"
+             class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <button class="btn btn-outline btn-sm detail-toggle"
+                  aria-controls="detail-hermite" aria-expanded="false"
+                  data-target="detail-hermite"
+                  data-open="Hide Details"
+                  data-close="Technical Details">Technical Details</button>
+        </div>
+      </div>
+
+      <div class="project-detail" id="detail-hermite" role="region" aria-label="Exact Gaussian&ndash;Hermite Closure of the Mapping QCLE technical details">
+        <div class="detail-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4 class="detail-label">Problem</h4>
+              <p class="detail-text">Independent-trajectory methods for nonadiabatic dynamics are affordable because they drop an excess-coupling term from the QCLE. That omission lets trajectories leak out of the physical subspace, and it was unclear how to restore the term without a phase-space grid.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Method</h4>
+              <p class="detail-text">Expanding densities in Hermite functions shows that the dropped term exactly cancels the part of the force that raises the Hermite order. The closure then dictates how trajectories should be started, read and corrected: closure-corrected trajectories (CCT) carry the leading effect of the missing term as a first-order response.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">What I Built</h4>
+              <p class="detail-text">Hermite-coefficient propagators, exact quantum and grid-QCLE reference solvers, projected Monte Carlo estimators, the corrected-trajectory method, and computer-algebra checks of the symbolic results.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Validation</h4>
+              <p class="detail-text">342 automated tests pass. Replaying the archived evidence reproduced all 365 numerical values in the revised manuscript exactly. References include six momentum regimes and a two-dimensional conical intersection.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Limits</h4>
+              <p class="detail-text">The correction targets the QCLE, not exact quantum dynamics. It costs more than plain PBME trajectories, is least reliable at the lowest momenta, and breaks down after long stays near an unstable barrier top.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Technical Stack</h4>
+              <div class="tag-row">
+                <span class="tag tag-mono">Python 3.11+</span>
+                <span class="tag tag-mono">NumPy</span>
+                <span class="tag tag-mono">SciPy</span>
+                <span class="tag tag-mono">SymPy</span>
+                <span class="tag tag-mono">HDF5</span>
+                <span class="tag tag-mono">pytest</span>
+                <span class="tag tag-mono">Git LFS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT: M.SC. THESIS -->
+    <article class="project-card fade-in">
+      <div class="project-body">
+        <div class="project-meta-row">
+          <div class="badge-group">
+            <span class="badge badge-complete">Completed</span>
+            <span class="badge badge-dim">M.Sc. Thesis</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Gaussian Processes</span>
+            <span class="tag">Scientific ML</span>
+            <span class="tag">Uncertainty Quantification</span>
+            <span class="tag">Symplectic Integration</span>
+            <span class="tag">Model Validation</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <h3 class="project-title">Can a Gaussian Process Learn the Missing Term? A Failure Analysis</h3>
+        <p class="project-desc">My University of Toronto M.Sc. thesis tested whether a Gaussian-process surrogate, trained on a moving cloud of trajectories, can recover a derivative-dependent correction to quantum&ndash;classical dynamics. The answer for this formulation is no: the surrogate reproduces density values accurately, but its derivatives are not reliable enough to improve on the baseline. The thesis explains why and sets out what a successor needs.</p>
+        <div class="relevance-bar">
+          <span class="relevance-label">Industrial relevance:</span>
+          <span class="relevance-text">Surrogate-model risk, validation beyond in-sample fit, seed-replicated experiments, go/no-go evidence for ML in simulation loops.</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/sahandgit/gaussian_process_guided_mapping_quantumclassical_liouville_dynamics"
+             class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="https://github.com/sahandgit/gaussian_process_guided_mapping_quantumclassical_liouville_dynamics/blob/main/thesis/Thesis.pdf"
+             class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Read Thesis</a>
+          <button class="btn btn-outline btn-sm detail-toggle"
+                  aria-controls="detail-thesis" aria-expanded="false"
+                  data-target="detail-thesis"
+                  data-open="Hide Details"
+                  data-close="Technical Details">Technical Details</button>
+        </div>
+      </div>
+
+      <div class="project-detail" id="detail-thesis" role="region" aria-label="Can a Gaussian Process Learn the Missing Term? A Failure Analysis technical details">
+        <div class="detail-inner">
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4 class="detail-label">Problem</h4>
+              <p class="detail-text">The correction depends on third-order mixed derivatives of a six-dimensional phase-space density. Computing them on a grid is expensive, so the thesis asks whether a GP with analytic kernel derivatives can supply them.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Method</h4>
+              <p class="detail-text">A product GP with an ARD-RBF kernel and closed-form derivatives, a Hamiltonian scheme that transports the cloud, and an explicit midpoint update that applies the correction.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Evidence</h4>
+              <p class="detail-text">Tests against a manufactured density with a known answer, time-step refinement, and four independent seeds, compared with Schr&ouml;dinger and grid-QCLE references: 24 paired configurations and 48 method runs.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Result</h4>
+              <p class="detail-text">On identical clouds the GP matched a kernel-density baseline to a relative error of 0.0016 or less, against a 0.02 acceptance threshold. Operator errors did not fall consistently with more data, normalization and energy drifted, and at high momentum the density-shape error was larger than the baseline&rsquo;s.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Lesson</h4>
+              <p class="detail-text">Accurate values do not imply accurate derivatives. A successor should build the physical constraints into the regression and conserve the key quantities before any renormalization.</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-label">Technical Stack</h4>
+              <div class="tag-row">
+                <span class="tag tag-mono">Python 3.10+</span>
+                <span class="tag tag-mono">PyTorch</span>
+                <span class="tag tag-mono">NumPy</span>
+                <span class="tag tag-mono">SciPy</span>
+                <span class="tag tag-mono">pytest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
 
     <!-- PROJECT 1 -->
     <article class="project-card fade-in">
@@ -258,7 +434,7 @@
             </div>
             <div class="detail-block">
               <h4 class="detail-label">Future Extensions</h4>
-              <p class="detail-text">Full mapping-basis QCLE integration; GPU-accelerated sparse GP training; deep kernel learning; extension to 2D conical intersection systems (FLV model); active learning for adaptive trajectory sampling; automated validation report generation.</p>
+              <p class="detail-text">GPU-accelerated sparse GP training; deep kernel learning; active learning for adaptive trajectory sampling; automated validation report generation.</p>
             </div>
           </div>
         </div>
@@ -338,7 +514,7 @@
             </div>
             <div class="detail-block">
               <h4 class="detail-label">Future Extensions</h4>
-              <p class="detail-text">Extension to 2D conical intersection systems; GPU-accelerated PBME trajectory ensembles; Ehrenfest and surface-hopping comparison; automated validation report generation; Wigner quasi-probability visualization module.</p>
+              <p class="detail-text">GPU-accelerated PBME trajectory ensembles; Ehrenfest and surface-hopping comparison; automated validation report generation; Wigner quasi-probability visualization module.</p>
             </div>
           </div>
         </div>
@@ -436,8 +612,55 @@
   </div>
 </section>
 
+<!-- ── PUBLICATIONS ──────────────────────────────────────────── -->
+<section id="publications" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Writing</span>
+      <h2 class="section-title">Publications &amp; Manuscripts</h2>
+    </div>
+    <ol class="pub-list">
+      <li class="pub-item">
+        <span class="pub-year">2026</span>
+        <div>
+          <a class="pub-title" href="https://github.com/sahandgit/mqcle-hermite-closure" target="_blank" rel="noopener noreferrer">Exact Gaussian&ndash;Hermite closure of the mapping quantum&ndash;classical Liouville equation</a>
+          <p class="pub-meta">S. Nikzat, A. Nassimi and R. Modak Parai. Manuscript in revision.</p>
+        </div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2026</span>
+        <div>
+          <a class="pub-title" href="https://github.com/sahandgit/gaussian_process_guided_mapping_quantumclassical_liouville_dynamics/blob/main/thesis/Thesis.pdf" target="_blank" rel="noopener noreferrer">Gaussian-Process Reconstruction of the Mapping-QCLE Excess Term: A Moving-Cloud Formulation and Failure Analysis</a>
+          <p class="pub-meta">S. Nikzat. M.Sc. thesis, University of Toronto.</p>
+        </div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2023</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.1016/j.ultsonch.2023.106741" target="_blank" rel="noopener noreferrer">Recent developments using malononitrile in ultrasound-assisted multicomponent synthesis of heterocycles</a>
+          <p class="pub-meta">R. Javahershenas and S. Nikzat. Ultrasonics Sonochemistry 102, 106741.</p>
+        </div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2023</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.1039/d3ra02505e" target="_blank" rel="noopener noreferrer">Recent advances in the multicomponent synthesis of heterocycles using tetronic acid</a>
+          <p class="pub-meta">R. Javahershenas and S. Nikzat. RSC Advances 13, 16619&ndash;16629.</p>
+        </div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.1016/j.cej.2019.122102" target="_blank" rel="noopener noreferrer">Fabrication of NiFe layered double hydroxide/reduced graphene oxide (NiFe-LDH/rGO) nanocomposite with enhanced sonophotocatalytic activity for the degradation of moxifloxacin</a>
+          <p class="pub-meta">A. Khataee, T. Sadeghi Rad, S. Nikzat et al. Chemical Engineering Journal 375, 122102.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ── SKILLS ────────────────────────────────────────────────── -->
-<section id="skills" class="section">
+<section id="skills" class="section section-alt">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">Technical Stack</span>
@@ -479,7 +702,9 @@
           <span class="tag">scikit-learn</span>
           <span class="tag">pandas</span>
           <span class="tag">Matplotlib</span>
-                  </div>
+          <span class="tag">SymPy</span>
+          <span class="tag">pytest</span>
+        </div>
       </div>
 
       <div class="skill-group fade-in">
@@ -558,19 +783,19 @@
 </section>
 
 <!-- ── ABOUT ─────────────────────────────────────────────────── -->
-<section id="about" class="section section-alt">
+<section id="about" class="section">
   <div class="container">
     <div class="about-layout">
       <div class="about-main fade-in">
         <span class="eyebrow">Background</span>
         <h2 class="section-title about-title">About</h2>
-        <p class="about-para">I am a computational researcher trained in chemical physics and scientific computing at the <strong>University of Toronto</strong>, where I work on machine-learning–assisted quantum-classical dynamics in the Chemical Physics Theory Group.</p>
-        <p class="about-para">My research centers on building probabilistic surrogate models — specifically Gaussian Processes — to accelerate and guide phase-space density simulations, paired with rigorous convergence testing and reference-solver benchmarking. In practice, this means designing and implementing reproducible Python pipelines that integrate scientific ML, Hamiltonian simulation, stochastic sampling, and uncertainty quantification into a validated, configuration-driven workflow.</p>
+        <p class="about-para">I am a computational researcher trained in chemical physics and scientific computing at the <strong>University of Toronto</strong>, where my M.Sc. research in the Chemical Physics Theory Group covered quantum&ndash;classical dynamics and machine-learning surrogates for it.</p>
+        <p class="about-para">My thesis tested where Gaussian-process surrogates for phase-space densities break down. My more recent work took the analytical route and led to an exact closure of the same equation. In practice, this means designing and implementing reproducible Python pipelines that integrate scientific ML, Hamiltonian simulation, stochastic sampling, and uncertainty quantification into a validated, configuration-driven workflow.</p>
         <p class="about-para">I am now translating this background into industrial machine-learning, data-science, and quantitative-research workflows, with planned portfolio builds in risk simulation, probabilistic forecasting, and Bayesian optimization. I am interested in roles where rigorous probabilistic thinking, simulation-based modeling, and scientific computing depth create measurable value.</p>
         <div class="about-stats">
           <div class="stat-item">
             <span class="stat-val">U of T</span>
-            <span class="stat-lbl">Graduate Researcher</span>
+            <span class="stat-lbl">M.Sc. Chemical Physics</span>
           </div>
           <div class="stat-item">
             <span class="stat-val">GP + MC</span>
@@ -584,12 +809,12 @@
       </div>
       <aside class="about-sidebar fade-in">
         <div class="info-card">
-          <h4 class="info-title">Current Position</h4>
-          <p class="info-text">Graduate Researcher<br>Chemical Physics Theory Group<br>University of Toronto</p>
+          <h4 class="info-title">Education</h4>
+          <p class="info-text">M.Sc. Chemical Physics, University of Toronto<br>M.Sc. Physical Chemistry, Sharif University of Technology<br>B.Sc. Applied Chemistry, University of Tabriz</p>
         </div>
         <div class="info-card">
           <h4 class="info-title">Research Focus</h4>
-          <p class="info-text">GP-guided Liouville dynamics<br>Nonadiabatic quantum-classical simulation<br>Surrogate modeling &amp; UQ</p>
+          <p class="info-text">Exact closures and trajectory methods<br>Nonadiabatic quantum-classical simulation<br>Surrogate modeling &amp; UQ</p>
         </div>
         <div class="info-card">
           <h4 class="info-title">Target Roles</h4>
@@ -612,7 +837,7 @@
         <span class="eyebrow">Credentials</span>
         <h2 class="section-title resume-title">Resume</h2>
         <ul class="resume-list">
-          <li>Graduate Researcher, University of Toronto — Chemical Physics</li>
+          <li>M.Sc. Chemical Physics, University of Toronto; M.Sc. Physical Chemistry, Sharif University of Technology</li>
           <li>ML-assisted quantum-classical dynamics &amp; Liouville phase-space density modeling</li>
           <li>Gaussian Process surrogate modeling with GPyTorch — sparse variational and subset-exact GP backends</li>
           <li>Monte Carlo methods, importance sampling, MCMC, and uncertainty quantification</li>
@@ -629,7 +854,7 @@
 </section>
 
 <!-- ── CONTACT ───────────────────────────────────────────────── -->
-<section id="contact" class="section section-alt">
+<section id="contact" class="section">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">Get in Touch</span>
