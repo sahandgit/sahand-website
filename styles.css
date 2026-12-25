@@ -17,7 +17,7 @@
   --c-warning:      #fbbf24;
   --c-text:         #f1f5f9;
   --c-muted:        #94a3b8;
-  --c-dim:          #64748b;
+  --c-dim:          #8593aa;
 
   /* Typography */
   --f-display: 'Space Grotesk', sans-serif;
@@ -213,11 +213,6 @@ button {
   padding: 7px 14px;
 }
 
-.btn-disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-  pointer-events: none;
-}
 
 /* ─────────────────────────────────────────────────────────────
    BADGES & TAGS
@@ -678,9 +673,6 @@ button {
 .project-card:last-child { margin-bottom: 0; }
 .project-card:hover { border-color: var(--c-border-hi); }
 
-.project-card-progress {
-  border-style: dashed;
-}
 
 .project-body {
   padding: 32px;
@@ -841,56 +833,6 @@ button {
 .pub-title { font-weight: 500; }
 .pub-title:hover { color: var(--c-primary); }
 .pub-meta { font-size: 0.9rem; color: var(--c-muted); margin-top: 4px; }
-
-/* ─────────────────────────────────────────────────────────────
-   ROADMAP
-──────────────────────────────────────────────────────────────── */
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-}
-
-.roadmap-item {
-  padding: 28px 28px;
-  border-right: 1px solid var(--c-border);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.roadmap-item:last-child { border-right: none; }
-
-.roadmap-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.roadmap-letter {
-  font-family: var(--f-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--c-primary);
-  opacity: 0.25;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.roadmap-title {
-  font-family: var(--f-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--c-text);
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-
-.roadmap-desc {
-  font-size: 0.875rem;
-  color: var(--c-muted);
-  line-height: 1.65;
-  flex: 1;
-}
 
 /* ─────────────────────────────────────────────────────────────
    SKILLS
@@ -1272,11 +1214,6 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .roadmap-grid {
-    grid-template-columns: 1fr;
-  }
-  .roadmap-item { border-right: none; border-bottom: 1px solid var(--c-border); }
-  .roadmap-item:last-child { border-bottom: none; }
 
   .about-layout {
     grid-template-columns: 1fr;
@@ -1372,8 +1309,6 @@ button {
   /* Resume list */
   .resume-list li { font-size: 0.9rem; }
 
-  /* Roadmap */
-  .roadmap-item { padding: 20px 18px; }
 }
 
 @media (max-width: 480px) {
