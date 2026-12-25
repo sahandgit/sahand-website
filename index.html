@@ -192,7 +192,7 @@
       <div class="project-body">
         <div class="project-meta-row">
           <div class="badge-group">
-            <span class="badge badge-progress">Manuscript in revision</span>
+            <span class="badge badge-progress">Preprint</span>
             <span class="badge badge-dim">Research</span>
           </div>
           <div class="tag-row">
@@ -237,6 +237,8 @@
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
             GitHub
           </a>
+          <a href="https://arxiv.org/abs/2610.16864"
+             class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Read Preprint</a>
           <button class="btn btn-outline btn-sm detail-toggle"
                   aria-controls="detail-hermite" aria-expanded="false"
                   data-target="detail-hermite"
@@ -526,6 +528,29 @@
       </div>
     </article>
 
+    <h3 class="more-title">Other research</h3>
+    <div class="focus-grid">
+      <div class="focus-card fade-in">
+        <div class="badge-group"><span class="badge badge-dim">In preparation</span></div>
+        <h4 class="focus-title">Moving-Frame Operator Reduction</h4>
+        <p class="focus-desc">Co-developed a change of coordinates that lets the solver use precomputed operators. Single-core evaluation fell from 1.908 s to 0.180 s per query for the same projected model, excluding offline setup and field decoding.</p>
+      </div>
+      <div class="focus-card fade-in">
+        <div class="badge-group"><span class="badge badge-dim">In progress</span></div>
+        <h4 class="focus-title">Adaptive Collective Quantum Subspaces</h4>
+        <p class="focus-desc">A method that finds which collective modes need quantum corrections. Its error bound held at every step of 114 development runs. It has not yet reduced runtime.</p>
+      </div>
+      <div class="focus-card fade-in">
+        <div class="badge-group"><span class="badge badge-dim">Benchmark</span></div>
+        <h4 class="focus-title">Neural Compression of Quantum Fields</h4>
+        <p class="focus-desc">Three neural decoders tested against simple baselines on held-out momenta. A linear basis met both tolerances in 8 of 8 cases; the selected decoder did so in 0 of 24 trials.</p>
+      </div>
+      <div class="focus-card fade-in">
+        <div class="badge-group"><span class="badge badge-dim">Prototype</span></div>
+        <h4 class="focus-title">Predicting Barrier Crossings</h4>
+        <p class="focus-desc">A symmetry-preserving polynomial map that advances 50 integration steps at once. It classified all 32 held-out trajectories correctly over 40 successive predictions.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -540,8 +565,8 @@
       <li class="pub-item">
         <span class="pub-year">2026</span>
         <div>
-          <a class="pub-title" href="https://github.com/sahandgit/mqcle-hermite-closure" target="_blank" rel="noopener noreferrer">Exact Gaussian&ndash;Hermite closure of the mapping quantum&ndash;classical Liouville equation</a>
-          <p class="pub-meta">S. Nikzat, A. Nassimi and R. Modak Parai. Manuscript in revision.</p>
+          <a class="pub-title" href="https://arxiv.org/abs/2610.16864" target="_blank" rel="noopener noreferrer">Exact Gaussian&ndash;Hermite closure of the mapping quantum&ndash;classical Liouville equation</a>
+          <p class="pub-meta">S. Nikzat, A. Nassimi and R. Modak Parai. Preprint, arXiv:2610.16864. Revised manuscript submitted to The Journal of Chemical Physics, December 2026.</p>
         </div>
       </li>
       <li class="pub-item">
@@ -552,7 +577,7 @@
         </div>
       </li>
       <li class="pub-item">
-        <span class="pub-year">2023</span>
+        <span class="pub-year">2024</span>
         <div>
           <a class="pub-title" href="https://doi.org/10.1016/j.ultsonch.2023.106741" target="_blank" rel="noopener noreferrer">Recent developments using malononitrile in ultrasound-assisted multicomponent synthesis of heterocycles</a>
           <p class="pub-meta">R. Javahershenas and S. Nikzat. Ultrasonics Sonochemistry 102, 106741.</p>
@@ -563,6 +588,13 @@
         <div>
           <a class="pub-title" href="https://doi.org/10.1039/d3ra02505e" target="_blank" rel="noopener noreferrer">Recent advances in the multicomponent synthesis of heterocycles using tetronic acid</a>
           <p class="pub-meta">R. Javahershenas and S. Nikzat. RSC Advances 13, 16619&ndash;16629.</p>
+        </div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2022</span>
+        <div>
+          <span class="pub-title">Proposing a trajectory-based algorithm to solve the quantum-classical Liouville equation in the mapping basis</span>
+          <p class="pub-meta">A. Nassimi and S. Nikzat. 23rd Physical Chemistry Conference of the Iranian Chemical Society.</p>
         </div>
       </li>
       <li class="pub-item">
@@ -597,10 +629,10 @@
           <span class="tag">PyTorch</span>
           <span class="tag">NumPy</span>
           <span class="tag">SciPy</span>
-          <span class="tag">C / C++</span>
+          <span class="tag">C / C++ (working)</span>
           <span class="tag">FORTRAN</span>
           <span class="tag">R</span>
-          <span class="tag">SQL</span>
+          <span class="tag">SQL (working)</span>
           <span class="tag">Bash / Linux</span>
           <span class="tag">Git</span>
           <span class="tag">LaTeX</span>
@@ -619,6 +651,7 @@
           <span class="tag">scikit-learn</span>
           <span class="tag">pandas</span>
           <span class="tag">Matplotlib</span>
+          <span class="tag">Statsmodels</span>
           <span class="tag">SymPy</span>
           <span class="tag">pytest</span>
         </div>
@@ -635,6 +668,8 @@
           <span class="tag">Kernel Methods</span>
           <span class="tag">SVMs</span>
           <span class="tag">Neural Networks</span>
+          <span class="tag">Autoencoders</span>
+          <span class="tag">Normalizing Flows</span>
           <span class="tag">Ensemble Methods</span>
           <span class="tag">Regularization</span>
           <span class="tag">Cross-Validation</span>
@@ -749,23 +784,58 @@
 <!-- ── RESUME ────────────────────────────────────────────────── -->
 <section id="resume" class="section resume-section">
   <div class="container">
-    <div class="resume-layout fade-in">
-      <div class="resume-text">
-        <span class="eyebrow">Credentials</span>
-        <h2 class="section-title resume-title">Resume</h2>
-        <ul class="resume-list">
-          <li>M.Sc. Chemical Physics, University of Toronto; M.Sc. Physical Chemistry, Sharif University of Technology</li>
-          <li>ML-assisted quantum-classical dynamics &amp; Liouville phase-space density modeling</li>
-          <li>Gaussian Process surrogate modeling with GPyTorch — sparse variational and subset-exact GP backends</li>
-          <li>Monte Carlo methods, importance sampling, MCMC, and uncertainty quantification</li>
-          <li>Scientific Python pipelines: Python, JAX, PyTorch, NumPy, SciPy, pandas</li>
-          <li>Reproducible benchmarking, numerical validation, and reference-solver comparison</li>
-        </ul>
+    <div class="section-header">
+      <span class="eyebrow">Credentials</span>
+      <h2 class="section-title">Experience &amp; Resume</h2>
+    </div>
+    <ol class="pub-list">
+      <li class="pub-item xp-item">
+        <span class="pub-year">2022 &ndash; 2026</span>
+        <div>
+          <h3 class="pub-title">Graduate Researcher, University of Toronto</h3>
+          <p class="pub-meta">Chemical Physics Theory Group. Derived and validated the Hermite closure, built the Gaussian-process thesis model, and ran a 94-job validation campaign with 88 error comparisons across four random seeds.</p>
+        </div>
+      </li>
+      <li class="pub-item xp-item">
+        <span class="pub-year">2022 &ndash; 2025</span>
+        <div>
+          <h3 class="pub-title">Teaching Assistant, University of Toronto</h3>
+          <p class="pub-meta">Department of Chemistry. Led tutorials, laboratories and office hours in chemistry and physical chemistry.</p>
+        </div>
+      </li>
+      <li class="pub-item xp-item">
+        <span class="pub-year">2021 &ndash; 2022</span>
+        <div>
+          <h3 class="pub-title">Software Analyst, Fajr Azerbaijan Company</h3>
+          <p class="pub-meta">Tabriz Science and Technology Park. Evaluated GAMESS, ORCA, Gaussian and Q-Chem, reproduced inconsistent results and documented how to compare outputs.</p>
+        </div>
+      </li>
+      <li class="pub-item xp-item">
+        <span class="pub-year">2018 &ndash; 2021</span>
+        <div>
+          <h3 class="pub-title">Graduate Researcher, Sharif University of Technology</h3>
+          <p class="pub-meta">Physical Chemistry. Developed Monte Carlo and trajectory algorithms for quantum&ndash;classical dynamics.</p>
+        </div>
+      </li>
+      <li class="pub-item xp-item">
+        <span class="pub-year">2017 &ndash; 2018</span>
+        <div>
+          <h3 class="pub-title">Undergraduate Researcher, University of Tabriz</h3>
+          <p class="pub-meta">Materials and Catalysis. Synthesized layered double hydroxide&ndash;graphene catalysts and modeled their reaction kinetics.</p>
+        </div>
+      </li>
+      <li class="pub-item xp-item">
+        <span class="pub-year">Honours</span>
+        <div>
+          <p class="pub-meta">National Chemistry Olympiad (Iran), bronze medal, ninth nationally. Top paper and presentation recognition, 23rd Physical Chemistry Conference of the Iranian Chemical Society.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="resume-cta">
         <a href="resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume (PDF)
         </a>
-      </div>
     </div>
   </div>
 </section>

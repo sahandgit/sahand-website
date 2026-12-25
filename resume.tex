@@ -1,0 +1,230 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[top=0.62in,bottom=0.72in,left=0.75in,right=0.75in,footskip=0.32in]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+
+\definecolor{navy}{HTML}{16294A}
+\definecolor{teal}{HTML}{0B7278}
+\definecolor{slate}{HTML}{4A5A6E}
+\hypersetup{pdftitle={Sahand Nikzat - Resume},pdfauthor={Sahand Nikzat},
+  pdfsubject={Scientific machine learning, computational chemistry and quantitative modelling}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize\textcolor{slate}{\textbf{Sahand Nikzat}\quad Resume}}
+\fancyfoot[R]{\footnotesize\textcolor{slate}{\thepage}}
+
+\titleformat{\section}{\normalfont\bfseries\color{teal}}{}{0pt}{\MakeUppercase}[{\color{teal!45}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{4pt}
+\setlist[itemize]{leftmargin=1.1em,labelsep=0.45em,itemsep=1pt,topsep=1.5pt,parsep=0pt,
+  label=\textcolor{teal}{\small\textbullet}}
+
+\newcommand{\link}[2]{\href{#1}{\textcolor{teal}{#2}}}
+% Start a new page unless about #1 lines still fit, so headings never sit alone.
+\newcommand{\need}[1]{\par\vspace{0pt plus #1\baselineskip}\penalty-200\vspace{0pt plus -#1\baselineskip}}
+\let\plainsection\section
+\renewcommand{\section}[1]{\need{7}\plainsection{#1}}
+% \role{title}{place}{dates}
+\newcommand{\role}[3]{\need{4}\addvspace{5pt plus 1pt}%
+  {\color{navy}\textbf{#1}}\hfill\textcolor{slate}{\textit{#3}}\par
+  \textcolor{slate}{#2}\par\nopagebreak}
+% \project{title}{status or links}
+\newcommand{\project}[2]{\need{3}\addvspace{5pt plus 1pt}%
+  {\color{navy}\textbf{#1}}\hfill\textcolor{slate}{\textit{#2}}\par\nopagebreak}
+\newcommand{\skill}[2]{\par\addvspace{2pt}\textbf{\color{navy}#1:} #2\par}
+\newcommand{\pub}[1]{\par\addvspace{3.5pt}\hangindent=1.1em\hangafter=1 #1\par}
+
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+
+{\color{navy}\fontsize{22}{24}\selectfont\bfseries SAHAND NIKZAT}\hfill\textcolor{slate}{Toronto, Ontario}\par
+\vspace{3pt}
+{\color{teal}\bfseries SCIENTIFIC MACHINE LEARNING, COMPUTATIONAL CHEMISTRY AND QUANTITATIVE MODELLING}\par
+\vspace{3pt}
+{\small\link{mailto:sahandnikzat@gmail.com}{sahandnikzat@gmail.com}\hfill
+\link{https://www.linkedin.com/in/sahand-nikzat-36600b130}{linkedin.com/in/sahand-nikzat-36600b130}\hfill
+\link{https://github.com/sahandgit}{github.com/sahandgit}\hfill
+\link{https://sahandgit.github.io/sahand-website/}{sahandgit.github.io/sahand-website}}\par
+
+\section{Profile}
+Computational scientist with two master's degrees and more than six years of research in molecular dynamics, probabilistic
+machine learning and numerical simulation. I build reproducible Python software, test it against independent reference
+solutions, and report where a model fails as clearly as where it works.
+
+\section{Education}
+\role{M.Sc., Chemical Physics, University of Toronto}{Thesis: \emph{Gaussian-Process Reconstruction of the Mapping-QCLE
+Excess Term: A Moving-Cloud Formulation and Failure Analysis}}{2026}
+\par\addvspace{4pt}{\color{navy}\textbf{M.Sc., Physical Chemistry, Sharif University of Technology}}\hfill\textcolor{slate}{\textit{2018 -- 2021}}\par
+\par\addvspace{4pt}{\color{navy}\textbf{B.Sc., Applied Chemistry, University of Tabriz}}\hfill\textcolor{slate}{\textit{2014 -- 2018}}\par
+
+\section{Technical skills}
+\skill{Programming}{Python and R; working knowledge of SQL and C/C++}
+\skill{Machine learning}{PyTorch, JAX, GPyTorch, scikit-learn; Gaussian processes, neural networks, autoencoders,
+normalizing flows, Boltzmann generators, inverse problems}
+\skill{Data and statistics}{NumPy, SciPy, pandas, Statsmodels, Matplotlib, Excel; data cleaning, feature engineering,
+regression, statistical inference, cross-validation, experimental design, uncertainty quantification}
+\skill{Numerical methods}{Monte Carlo and MCMC, Hamiltonian integration, stochastic processes, numerical optimization,
+reduced-order modelling, sensitivity and convergence analysis}
+\skill{Research software}{Git, Linux, Bash, HPC, Jupyter, pytest, Python packaging, YAML and command-line workflows,
+structured logging and metadata capture}
+\skill{Chemistry packages}{GAMESS, ORCA, Gaussian, Q-Chem}
+
+\section{Experience}
+\role{Graduate Researcher, University of Toronto}{Chemical Physics Theory Group, Department of Chemistry, Toronto, Canada}{Sep 2022 -- Sep 2026}
+\begin{itemize}
+\item Led the derivation, software and validation of an exact Gaussian--Hermite closure of the mapping quantum--classical
+Liouville equation (QCLE). Drafted the first-author paper and prepared its figures and numerical evidence.
+\item Built a Gaussian process model of six-dimensional phase-space densities on moving trajectory clouds, with analytic
+third derivatives. Showed that an accurate density fit can hide unreliable derivatives, energy drift and sensitivity to
+random seeds.
+\item Designed a \textbf{94-job validation campaign} with 24 paired configurations, four random seeds and 88 error comparisons
+against quantum and grid QCLE references. Tested the references themselves in 64 refinement checks.
+\item Developed configuration-driven pipelines in NumPy, pandas, PyTorch, JAX and GPyTorch that turn raw simulation output
+into analysis-ready data, with fixed seeds, metadata capture and automated diagnostics.
+\end{itemize}
+\role{Teaching Assistant, University of Toronto}{Department of Chemistry, Toronto, Canada}{Sep 2022 -- Nov 2025}
+\begin{itemize}
+\item Led undergraduate tutorials, laboratories and office hours in chemistry and physical chemistry. Assessed quantitative
+work and explained models, data and simulation results to students with varied technical backgrounds.
+\end{itemize}
+\role{Software Analyst, Fajr Azerbaijan Company}{Tabriz Science and Technology Park, Tabriz, Iran}{Aug 2021 -- Aug 2022}
+\begin{itemize}
+\item Evaluated GAMESS, ORCA, Gaussian and Q-Chem for numerical accuracy, usability and fit with technical workflows.
+Turned user requirements into test criteria, recommendations and troubleshooting documentation.
+\item Reproduced inconsistent results, traced configuration issues and documented how to compare outputs across packages.
+\end{itemize}
+\role{Graduate Researcher, Sharif University of Technology}{Physical Chemistry, Tehran, Iran}{Sep 2018 -- May 2021}
+\begin{itemize}
+\item Developed trajectory algorithms for the mapping form of the QCLE. Used Monte Carlo sampling and Hamiltonian
+integration to study electronic transitions in Tully's curve-crossing models.
+\item Compared trajectories with analytical and numerical references to separate time-step error from sampling uncertainty.
+\end{itemize}
+\role{Undergraduate Researcher, University of Tabriz}{Materials and Catalysis, Tabriz, Iran}{2017 -- 2018}
+\begin{itemize}
+\item Synthesized and characterized layered double hydroxide--graphene nanocomposites. Modelled reaction kinetics for
+moxifloxacin degradation under combined light and ultrasound.
+\end{itemize}
+
+\section{Quantum and molecular dynamics research}
+\project{Gaussian--Hermite closure and corrected trajectories}{First author;
+\normalfont\link{https://arxiv.org/abs/2610.16864}{preprint},
+\link{https://github.com/sahandgit/mqcle-hermite-closure}{code and data}}
+\begin{itemize}
+\item Showed that the excess coupling term cancels the part of the nuclear force operator that raises Hermite order, which
+closes the mapping QCLE on a finite set of coefficients.
+\item Used the closure to correct independent trajectories without a phase-space grid. On Tully's dual avoided crossing, mean
+absolute population error against the grid QCLE fell by \textbf{87\%}, from 0.0206 to 0.0026, over 24 momentum--time pairs.
+\item Tested a conical intersection above a double-well barrier: 40 of 60 estimates met the accuracy test, 17 were
+unresolved and 3 could not be assessed. Traced the later breakdown to unstable motion at the barrier top.
+\end{itemize}
+\project{Moving-frame operator reduction}{Manuscript in preparation}
+\begin{itemize}
+\item Co-developed a change of coordinates that separates translation, shear and electronic phase rotation, so propagation
+uses precomputed operators instead of rebuilding the full field at each step.
+\item Cut single-core evaluation from \textbf{1.908 s to 0.180 s per query} for the same projected model, excluding offline setup
+and field decoding. Both versions met the accuracy criteria at eight unseen momenta within the training range.
+\end{itemize}
+\project{Adaptive Collective Quantum Subspaces (ACQS)}{In progress}
+\begin{itemize}
+\item Derived an error bound for restricting quantum corrections to a few collective modes in quartic Wigner dynamics.
+Confirmed it at every step of \textbf{114 development runs} against a full solver on the same grid.
+\item Added hysteresis to the controller, cutting rank changes from 720 to 87 and rapid reversals from 631 to 2 across 44
+reruns. The method has not yet reduced runtime on these grids.
+\end{itemize}
+\project{Adaptive momentum grids for the nonadiabatic force step}{Numerical prototype}
+\begin{itemize}
+\item Implemented a discontinuous Galerkin solver at fixed nuclear positions. The finest refinement step reduced relative
+error by a factor of 5.3 against a Fourier reference.
+\end{itemize}
+
+\section{Scientific machine learning and software}
+\project{Neural compression of quantum phase-space fields}{Benchmark study}
+\begin{itemize}
+\item Compared three neural decoders with a linear basis, interpolation and a Hermite--Galerkin solver at eight held-out
+momenta. The linear basis met both tolerances in \textbf{8 of 8 cases}; the selected neural decoder did so in 0 of 24 trials.
+\item Used best-fit reconstructions to trace the gap to the learned representation rather than time stepping.
+\end{itemize}
+\project{Symmetry-preserving prediction of barrier crossings}{Tested prototype}
+\begin{itemize}
+\item Trained a polynomial map that advances 50 velocity Verlet steps at once. It classified \textbf{all 32 held-out trajectories}
+correctly, with a position RMSE of 0.0001 in reduced units over 40 successive predictions.
+\end{itemize}
+\project{Generative models and inverse problems}{Research prototypes}
+\begin{itemize}
+\item Compared an affine coupling flow with four density estimators on double-well data, using likelihood, energy and
+trajectory diagnostics. Explored physics-informed invertible networks and Boltzmann generators.
+\item Derived a temporal normalizing-flow objective that ties probability current at a barrier to the change in population on
+either side (study design).
+\end{itemize}
+\project{LiouvilleGP}{\normalfont\link{https://github.com/sahandgit/gaussian-process-guided-liouville-dynamics}{Repository}}
+\begin{itemize}
+\item Co-developed a Gaussian process package for classical phase-space densities with sparse variational and subset-exact
+backends, five training-point strategies, seeded experiments and uncertainty and conservation diagnostics.
+\end{itemize}
+\project{Quantum--classical dynamics benchmark}{\normalfont\link{https://github.com/sahandgit/quantum-classical-dynamics-benchmark}{Repository}}
+\begin{itemize}
+\item Built an installable package that compares split-operator quantum propagation, grid QCLE and mapping trajectories
+using the same population, coherence and scattering measurements.
+\end{itemize}
+\project{Evaluation of AI-generated scientific code}{Ongoing}
+\begin{itemize}
+\item Used Codex and Claude to prototype simulations and review code. Set accuracy thresholds, tested output against
+analytical identities and independent solvers, and wrote regression tests that separate code defects from limits of the physics.
+\end{itemize}
+
+\section{Statistical physics and exploratory studies}
+\begin{itemize}
+\item \textbf{Spin--boson dynamics:} derived a coherent-state sampling scheme that pairs paths related by parity to reduce
+variance; checked detailed balance on a finite system.
+\item \textbf{Non-Gaussian environments:} derived how higher-order bath correlations can alter tunnelling and decoherence even
+when linear response matches a Gaussian bath.
+\item \textbf{Adaptive low-rank Dirac scattering:} in one pilot, current error (L\textsuperscript{1} norm) fell from 0.307 to 0.039 as rank rose from
+2 to 9, at higher computational cost.
+\item \textbf{Dirac stress fluctuations:} computed a time-averaged stress variance in de Sitter spacetime and its leading
+gravitational response.
+\item \textbf{Decoherence and state reduction:} simulated 50,000 histories to compare conditional measurement with random phase
+noise.
+\item \textbf{Volatility and memory (proposal):} applied a Mori--Zwanzig projection to a two-mode liquidity model and compared
+geometric Brownian motion with the Heston model on synthetic data.
+\item \textbf{Observation and memory (proposal):} proposed a test of whether latent memory variables improve predictions of
+neural activity.
+\end{itemize}
+
+\section{Publications}
+\pub{\textbf{S. Nikzat}, A. Nassimi and R. Modak Parai (2026). Exact Gaussian--Hermite closure of the mapping
+quantum--classical Liouville equation. \link{https://arxiv.org/abs/2610.16864}{arXiv:2610.16864}. Preprint; revised manuscript
+submitted to \emph{The Journal of Chemical Physics}, December 2026.}
+\pub{R. Javahershenas and \textbf{S. Nikzat} (2024). Recent developments using malononitrile in ultrasound-assisted
+multicomponent synthesis of heterocycles. \link{https://doi.org/10.1016/j.ultsonch.2023.106741}{\emph{Ultrasonics Sonochemistry} 102, 106741}. Review.}
+\pub{R. Javahershenas and \textbf{S. Nikzat} (2023). Recent advances in the multicomponent synthesis of heterocycles using
+tetronic acid. \link{https://doi.org/10.1039/D3RA02505E}{\emph{RSC Advances} 13, 16619--16629}. Review.}
+\pub{A. Khataee, T. Sadeghi Rad, \textbf{S. Nikzat} et al. (2019). Fabrication of NiFe layered double hydroxide/reduced
+graphene oxide (NiFe-LDH/rGO) nanocomposite with enhanced sonophotocatalytic activity for the degradation of moxifloxacin.
+\link{https://doi.org/10.1016/j.cej.2019.122102}{\emph{Chemical Engineering Journal} 375, 122102}.}
+\pub{\textbf{S. Nikzat} (2026). M.Sc. thesis, University of Toronto.
+\link{https://github.com/sahandgit/gaussian_process_guided_mapping_quantumclassical_liouville_dynamics}{Thesis, code and evidence}.}
+\pub{A. Nassimi and \textbf{S. Nikzat} (2022). Proposing a trajectory-based algorithm to solve the quantum-classical Liouville
+equation in the mapping basis. 23rd Physical Chemistry Conference of the Iranian Chemical Society.}
+
+\section{Honours, training and languages}
+\begin{itemize}
+\item \textbf{National Chemistry Olympiad:} bronze medal, ninth nationally, chemistry division of the 23rd National
+Undergraduate Scientific Olympiad (Iran).
+\item \textbf{Iranian Chemical Society:} top paper and presentation recognition, 23rd Physical Chemistry Conference.
+\item \textbf{Compute Ontario and SciNet:} advanced research computing, HPC in Python, Linux and Bash, scientific
+visualization, research data management.
+\item \textbf{University of Toronto:} teaching and mentorship training.
+\item \textbf{Languages:} English, Persian (Farsi), Turkish/Azerbaijani.
+\end{itemize}
+
+\end{document}
